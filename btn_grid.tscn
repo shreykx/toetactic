@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cebxl64okt16"]
 
 [ext_resource type="PackedScene" uid="uid://d1nc2r7vp3m38" path="res://btn_sqr.tscn" id="1_jti1y"]
+[ext_resource type="Script" uid="uid://bn3u7hj7jr66d" path="res://grid_container.gd" id="1_voe33"]
 
 [node name="CenterContainer" type="CenterContainer" unique_id=1471233320]
+z_index = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -10,10 +12,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1285607793]
-custom_minimum_size = Vector2(200, 200)
-custom_maximum_size = Vector2(200, 200)
+custom_minimum_size = Vector2(150, 150)
+custom_maximum_size = Vector2(160, 150)
 layout_mode = 2
 columns = 3
+script = ExtResource("1_voe33")
 
 [node name="TextureButton" parent="GridContainer" unique_id=584968065 instance=ExtResource("1_jti1y")]
 layout_mode = 2
@@ -22,4 +25,22 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="TextureButton3" parent="GridContainer" unique_id=741308250 instance=ExtResource("1_jti1y")]
+layout_mode = 2
+
+[node name="TextureButton4" parent="GridContainer" unique_id=70538403 instance=ExtResource("1_jti1y")]
+layout_mode = 2
+
+[node name="TextureButton5" parent="GridContainer" unique_id=325432059 instance=ExtResource("1_jti1y")]
+layout_mode = 2
+
+[node name="TextureButton6" parent="GridContainer" unique_id=499119224 instance=ExtResource("1_jti1y")]
+layout_mode = 2
+
+[node name="TextureButton7" parent="GridContainer" unique_id=11620574 instance=ExtResource("1_jti1y")]
+layout_mode = 2
+
+[node name="TextureButton8" parent="GridContainer" unique_id=1939087433 instance=ExtResource("1_jti1y")]
+layout_mode = 2
+
+[node name="TextureButton9" parent="GridContainer" unique_id=1489361983 instance=ExtResource("1_jti1y")]
 layout_mode = 2

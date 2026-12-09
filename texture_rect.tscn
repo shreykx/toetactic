@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://pty1hqn8iwjm"]
+
+[sub_resource type="Gradient" id="Gradient_mlals"]
+offsets = PackedFloat32Array(0, 0.29435483, 0.51209676, 0.76209676, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.443739, 0.16865757, 0.4069879, 1, 0.30681384, 0.11661467, 0.28140306, 1, 0.07249311, 0.09228922, 0.16302618, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gb2ve"]
+gradient = SubResource("Gradient_mlals")
+
+[node name="TextureRect" type="TextureRect" unique_id=562950529]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_gb2ve")
