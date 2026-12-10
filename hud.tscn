@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://dy8m62kdestth" path="res://assets/fonts/Peralta-Regular.ttf" id="1_37p78"]
 [ext_resource type="PackedScene" uid="uid://cebxl64okt16" path="res://btn_grid.tscn" id="2_64ctp"]
 [ext_resource type="PackedScene" uid="uid://pty1hqn8iwjm" path="res://texture_rect.tscn" id="3_8sq4i"]
+[ext_resource type="PackedScene" uid="uid://c4npuee16lc6g" path="res://retry_menu.tscn" id="4_640wx"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1825072283]
 
@@ -71,3 +72,10 @@ color = Color(0, 0, 0, 1)
 [node name="TextureRect" parent="." unique_id=562950529 instance=ExtResource("3_8sq4i")]
 offset_left = -1.0
 offset_right = -1.0
+mouse_filter = 2
+
+[node name="Control" parent="." unique_id=950817906 instance=ExtResource("4_640wx")]
+offset_left = -139.0
+offset_top = -54.0
+offset_right = 11.0
+offset_bottom = 6.0
