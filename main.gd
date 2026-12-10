@@ -1,6 +1,14 @@
 extends Node
+signal moved(index: int, mark: String)
 
 @onready var cells := $HUD/CenterContainer/GridContainer.get_children()
+var turn := 0 # turn shifts so players move one by one!
+var vs_computer := false
+const MARKS := ["O", "X"]
+var game := {
+	"winner": null,
+	"moves": 0
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -9,7 +17,45 @@ func _ready() -> void:
 		cells[i].pressed.connect(_on_cell.bind(i))
 		
 func _on_cell(i):
-	print(i)
+	var rtl: RichTextLabel = cells[i].get_child(0)
+	if rtl.text!="":
+		return
+	if vs_computer and turn !=0:
+		return
+	var mark: String = MARKS[turn]
+	rtl.text = mark
+	_pop(rtl)
+	moved.emit(i, mark)
+	turn = 1 - turn
+	if vs_computer and turn == 1:
+		await get_tree().create_timer(0.4).timeout
+		_computer_move()
+
+func mark_cell(i):
+	pass
+
+func _computer_move() -> void:
+	"""This part of code helps the computer make a move. Currently, It's just randomly picking an empty box."""
+	var free: Array = []
+	for i in cells.size():
+		if cells[i].get_child(0).text == "":
+			free.append(i)
+	if free.is_empty():
+		return
+	var pick: int = free.pick_random()
+	cells[pick].get_child(0).text = MARKS[1]
+	_pop(cells[pick].get_child(0))
+	moved.emit(pick, MARKS[1])
+	turn = 0
+
+func _pop(rtl: RichTextLabel) -> void:
+	rtl.modulate.a = 0.0
+	rtl.pivot_offset = rtl.size / 2
+	rtl.scale = Vector2(0.5, 0.5)
+	var t := create_tween()
+	t.tween_property(rtl, "scale", Vector2(1.3, 1.3), 0.12).set_ease(Tween.EASE_OUT)
+	t.tween_property(rtl, "scale", Vector2.ONE, 0.1)
+	create_tween().tween_property(rtl, "modulate:a", 1.0, 0.15)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
