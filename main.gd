@@ -57,6 +57,11 @@ func _pop(rtl: RichTextLabel) -> void:
 	t.tween_property(rtl, "scale", Vector2.ONE, 0.1)
 	create_tween().tween_property(rtl, "modulate:a", 1.0, 0.15)
 
+func set_vs_computer(on: bool) -> void:
+	vs_computer = on
+	if on and turn == 1:
+		turn = 0
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

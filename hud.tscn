@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cebxl64okt16" path="res://btn_grid.tscn" id="2_64ctp"]
 [ext_resource type="PackedScene" uid="uid://pty1hqn8iwjm" path="res://texture_rect.tscn" id="3_8sq4i"]
 [ext_resource type="PackedScene" uid="uid://c4npuee16lc6g" path="res://retry_menu.tscn" id="4_640wx"]
+[ext_resource type="Script" uid="uid://ddn37807jt1hj" path="res://play_comp_toggle.gd" id="5_a2258"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1825072283]
 
@@ -79,3 +80,17 @@ offset_left = -139.0
 offset_top = -54.0
 offset_right = 11.0
 offset_bottom = 6.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2079566431]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CheckButton" type="CheckButton" parent="HBoxContainer" unique_id=10843360]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=335367530]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 13
+text = "play computer"
+script = ExtResource("5_a2258")
