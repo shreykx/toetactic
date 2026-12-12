@@ -81,17 +81,39 @@ offset_top = -54.0
 offset_right = 11.0
 offset_bottom = 6.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2079566431]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=274325858]
+offset_right = 153.0
+offset_bottom = 24.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
 
-[node name="CheckButton" type="CheckButton" parent="HBoxContainer" unique_id=10843360]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=1935698508]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=2079566431]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=10843360]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 
-[node name="Label" type="Label" parent="HBoxContainer" unique_id=335367530]
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=335367530]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_37p78")
 theme_override_font_sizes/font_size = 13
 text = "play computer"
 script = ExtResource("5_a2258")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=52476385]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer/HBoxContainer2" unique_id=66551658]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="MovesLabel" type="Label" parent="MarginContainer2/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=2020982294]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 13
+text = "moves: 0"

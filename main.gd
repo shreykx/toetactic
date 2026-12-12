@@ -3,6 +3,8 @@ signal moved(index: int, mark: String)
 
 @onready var cells := $HUD/CenterContainer/GridContainer.get_children()
 @onready var retry_btn := 	$HUD/Control/CenterContainer/HBoxContainer/Button
+@onready var moves_label: Label = get_tree().root.find_child("MovesLabel", true, false)
+
 var turn := 0 # turn shifts so players move one by one!
 var vs_computer := false
 const MARKS := ["O", "X"]
@@ -18,10 +20,16 @@ func _ready() -> void:
 	for i in cells.size():
 		cells[i].pressed.connect(_on_cell.bind(i))
 	retry_btn.pressed.connect(_on_retry)
+	print("moves_label = ", moves_label, " path = ", moves_label.get_path() if moves_label else "not found")
+
 
 func _on_retry() -> void:
 	_reset_board()
 	retry_btn.visible = false
+	moves_label.text = "score: 0"
+	game["moves"] = 0
+	game["winner"] = null
+
 func _on_cell(i):
 	var rtl: RichTextLabel = cells[i].get_child(0)
 	if rtl.text!="":
@@ -33,6 +41,7 @@ func _on_cell(i):
 	_pop(rtl)
 	moved.emit(i, mark)
 	game["moves"] += 1
+	moves_label.text = "moves: " + str(game["moves"])
 	_update_retry()
 	turn = 1 - turn
 	if vs_computer and turn == 1:
@@ -52,6 +61,8 @@ func _computer_move() -> void:
 		return
 	var pick: int = free.pick_random()
 	cells[pick].get_child(0).text = MARKS[1]
+	game["moves"] += 1
+	moves_label.text = "moves: " + str(game["moves"])
 	_pop(cells[pick].get_child(0))
 	moved.emit(pick, MARKS[1])
 	turn = 0
