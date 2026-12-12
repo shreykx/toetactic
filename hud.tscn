@@ -87,6 +87,7 @@ offset_bottom = 40.0
 
 [node name="CheckButton" type="CheckButton" parent="HBoxContainer" unique_id=10843360]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
 [node name="Label" type="Label" parent="HBoxContainer" unique_id=335367530]
 layout_mode = 2

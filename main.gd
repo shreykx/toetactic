@@ -2,6 +2,7 @@ extends Node
 signal moved(index: int, mark: String)
 
 @onready var cells := $HUD/CenterContainer/GridContainer.get_children()
+@onready var retry_btn := 	$HUD/Control/CenterContainer/HBoxContainer/Button
 var turn := 0 # turn shifts so players move one by one!
 var vs_computer := false
 const MARKS := ["O", "X"]
@@ -12,10 +13,15 @@ var game := {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	retry_btn.visible = false
 	print("cells: ", cells.size())
 	for i in cells.size():
 		cells[i].pressed.connect(_on_cell.bind(i))
-		
+	retry_btn.pressed.connect(_on_retry)
+
+func _on_retry() -> void:
+	_reset_board()
+	retry_btn.visible = false
 func _on_cell(i):
 	var rtl: RichTextLabel = cells[i].get_child(0)
 	if rtl.text!="":
@@ -26,6 +32,8 @@ func _on_cell(i):
 	rtl.text = mark
 	_pop(rtl)
 	moved.emit(i, mark)
+	game["moves"] += 1
+	_update_retry()
 	turn = 1 - turn
 	if vs_computer and turn == 1:
 		await get_tree().create_timer(0.4).timeout
@@ -61,6 +69,16 @@ func set_vs_computer(on: bool) -> void:
 	vs_computer = on
 	if on and turn == 1:
 		turn = 0
+
+func _reset_board() -> void:
+	for c in cells:
+		c.get_child(0).text = ""
+	turn = 0
+	game["winner"] = null
+	game["moves"] = 0
+
+func _update_retry() -> void:
+	retry_btn.visible = game["moves"] > 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
