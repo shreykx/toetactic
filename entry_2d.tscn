@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dk51ruatqphqu"]
+
+[sub_resource type="Animation" id="Animation_iq6dt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftPolygon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(286, 6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightPolygon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1270, 233)]
+}
+
+[sub_resource type="Animation" id="Animation_he87x"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LeftPolygon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(286, 6), Vector2(62, 6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RightPolygon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1270, 233), Vector2(1862, 233)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iq6dt"]
+_data = {
+&"RESET": SubResource("Animation_iq6dt"),
+&"open": SubResource("Animation_he87x")
+}
+
+[node name="Entry2D" type="Node2D" unique_id=1418084186]
+
+[node name="LeftPolygon" type="Polygon2D" parent="." unique_id=58108511]
+position = Vector2(286, 6)
+color = Color(0.023861509, 0.0031518347, 0.0699369, 1)
+polygon = PackedVector2Array(-289, -12, -313, 169, -316, 383, -135, 404, -57, 412, -223, -6)
+uv = PackedVector2Array(-290.66693, -58, -294.33563, 184.59247, -111.4155, 181.28668, -38.6882, -60.035645)
+vertex_colors = PackedColorArray(0.11132821, 0.00983958, 0.13070866, 1, 0.16589987, 0.04472898, 0.19669005, 1, 0.20105308, 0.006804602, 0.10126447, 1, 0.068939656, 0.043817133, 0.019922154, 1, 0.14533755, 0.011178289, 0.10008911, 1, 0.3329266, 0.072485305, 0.067524806, 1)
+
+[node name="RightPolygon" type="Polygon2D" parent="." unique_id=538382560]
+position = Vector2(1270, 233)
+color = Color(0.046345398, 0.0018650546, 0.100347735, 1)
+polygon = PackedVector2Array(-293, -252, -286.15332, -42.81189, -279.7315, 153.38197, -1049, 165, -1209, -237)
+uv = PackedVector2Array(-289.33362, -203.33366, -279.7315, 153.38197, -1041.866, 144.40881, -1216.7811, -256.05493)
+vertex_colors = PackedColorArray(0.11225488, 0.01824597, 0.058736928, 1, 0.13291618, 0.014873021, 0.08971735, 1, 0.019433951, 0.07807206, 0.077058755, 1, 0.13441312, 0.027618736, 0.011944678, 1, 0.020372039, 0.025412893, 0.14161852, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1343164964]
+libraries/ = SubResource("AnimationLibrary_iq6dt")
+autoplay = &"open"

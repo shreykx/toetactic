@@ -12,6 +12,20 @@ var game := {
 	"winner": null,
 	"moves": 0
 }
+const WIN_POS := [
+	[0,1,2],[3,4,5],[6,7,8],
+	[0,3,6],[1,4,7],[2,5,8],
+	[0,4,8],[2,4,6]
+]
+
+func _check_winner() -> String:
+	for line in WIN_POS:
+		var a: String = cells[line[0]].get_child(0).text
+		if a=="":
+			continue
+		if a== cells[line[1]].get_child(0).text and a == cells[line[2]].get_child(0).text:
+			return a
+	return ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,10 +39,6 @@ func _ready() -> void:
 
 func _on_retry() -> void:
 	_reset_board()
-	retry_btn.visible = false
-	moves_label.text = "score: 0"
-	game["moves"] = 0
-	game["winner"] = null
 
 func _on_cell(i):
 	var rtl: RichTextLabel = cells[i].get_child(0)
@@ -77,9 +87,10 @@ func _pop(rtl: RichTextLabel) -> void:
 	create_tween().tween_property(rtl, "modulate:a", 1.0, 0.15)
 
 func set_vs_computer(on: bool) -> void:
+	if on == vs_computer:
+		return
 	vs_computer = on
-	if on and turn == 1:
-		turn = 0
+	_reset_board()
 
 func _reset_board() -> void:
 	for c in cells:
@@ -87,6 +98,11 @@ func _reset_board() -> void:
 	turn = 0
 	game["winner"] = null
 	game["moves"] = 0
+	retry_btn.visible = false
+	moves_label.text = "score: 0"
+	retry_btn.visible = false
+
+
 
 func _update_retry() -> void:
 	retry_btn.visible = game["moves"] > 0

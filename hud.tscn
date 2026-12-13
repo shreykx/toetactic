@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://pty1hqn8iwjm" path="res://texture_rect.tscn" id="3_8sq4i"]
 [ext_resource type="PackedScene" uid="uid://c4npuee16lc6g" path="res://retry_menu.tscn" id="4_640wx"]
 [ext_resource type="Script" uid="uid://ddn37807jt1hj" path="res://play_comp_toggle.gd" id="5_a2258"]
+[ext_resource type="PackedScene" uid="uid://dk51ruatqphqu" path="res://entry_2d.tscn" id="6_1xsix"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1825072283]
 
@@ -117,3 +118,8 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_37p78")
 theme_override_font_sizes/font_size = 13
 text = "moves: 0"
+
+[node name="Entry2D" parent="." unique_id=1418084186 instance=ExtResource("6_1xsix")]
+visible = false
+z_index = 8
+position = Vector2(-16, -21)
