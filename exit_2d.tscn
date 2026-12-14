@@ -1,6 +1,74 @@
 [gd_scene format=3 uid="uid://dhoy1d177rykk"]
 
-[ext_resource type="Script" uid="uid://cfq3sa1aponnh" path="res://exit_2d.gd" id="1_0am4i"]
+[ext_resource type="FontFile" uid="uid://dy8m62kdestth" path="res://assets/fonts/Peralta-Regular.ttf" id="1_0am4i"]
 
-[node name="Exit2D" type="Node2D" unique_id=2143370383]
-script = ExtResource("1_0am4i")
+[sub_resource type="Gradient" id="Gradient_jx7nc"]
+offsets = PackedFloat32Array(0, 0.985)
+colors = PackedColorArray(0.06922966, 0.027566804, 0.22545508, 0.7921569, 0.009686671, 0.06609909, 0.1464755, 0.54901963)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jx7nc"]
+gradient = SubResource("Gradient_jx7nc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0am4i"]
+texture = SubResource("GradientTexture2D_jx7nc")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg842"]
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="CenterContainer" type="CenterContainer" unique_id=789367950]
+z_index = 9
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=782440409]
+custom_minimum_size = Vector2(640, 360)
+layout_mode = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=60087459]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_0am4i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=908542023]
+z_index = 13
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=1479743171]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/MarginContainer" unique_id=256079991]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1033775605]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=506587929]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_0am4i")
+text = "winner: O
+total moves: 4
+game type:  multiplayer"
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2108358141]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gg842")
+
+[node name="Button" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=464776871]
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 12
+text = "Close"
