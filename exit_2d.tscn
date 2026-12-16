@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dhoy1d177rykk"]
 
 [ext_resource type="FontFile" uid="uid://dy8m62kdestth" path="res://assets/fonts/Peralta-Regular.ttf" id="1_0am4i"]
+[ext_resource type="Script" uid="uid://yabakithti4q" path="res://exit_2d.gd" id="1_vsy3s"]
 
 [sub_resource type="Gradient" id="Gradient_jx7nc"]
 offsets = PackedFloat32Array(0, 0.985)
@@ -25,6 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vsy3s")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=782440409]
 custom_minimum_size = Vector2(640, 360)
@@ -72,3 +74,5 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 12
 text = "Close"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/PanelContainer/Button" to="." method="_on_pressed_close_btn"]

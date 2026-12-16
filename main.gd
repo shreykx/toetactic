@@ -4,6 +4,7 @@ signal moved(index: int, mark: String)
 @onready var cells := $HUD/CenterContainer/GridContainer.get_children()
 @onready var retry_btn := 	$HUD/Control/CenterContainer/HBoxContainer/Button
 @onready var moves_label: Label = get_tree().root.find_child("MovesLabel", true, false)
+@onready var exit_panel := $HUD/CenterContainer2
 
 var turn := 0 # turn shifts so players move one by one!
 var vs_computer := false
@@ -54,6 +55,13 @@ func _on_cell(i):
 	moves_label.text = "moves: " + str(game["moves"])
 	_update_retry()
 	turn = 1 - turn
+	# check winner
+	var w := _check_winner()
+	if w != "":
+		game["winner"] = w
+		exit_panel.show_winner(w, game["moves"], vs_computer)
+		return
+	# end check winner 
 	if vs_computer and turn == 1:
 		await get_tree().create_timer(0.4).timeout
 		_computer_move()
@@ -99,7 +107,7 @@ func _reset_board() -> void:
 	game["winner"] = null
 	game["moves"] = 0
 	retry_btn.visible = false
-	moves_label.text = "score: 0"
+	moves_label.text = "moves: 0"
 	retry_btn.visible = false
 
 
