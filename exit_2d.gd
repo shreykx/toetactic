@@ -20,8 +20,9 @@ func _on_pressed_close_btn():
 	pass
 
 func show_winner(w: String, m: int, v: bool) -> void:
-	title.text =  "winner: %s \nmoves: %d \ngame type: %s" % [w, m, "computer" if v else "multiplayer"]
+	title.text =  "winner: %s \nmoves: %d \ngame type: %s" % ["draw" if w=="draw" else w, m, "computer" if v else "multiplayer"]
 	visible = true
+	return
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

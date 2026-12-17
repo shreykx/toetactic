@@ -26,7 +26,10 @@ func _check_winner() -> String:
 			continue
 		if a== cells[line[1]].get_child(0).text and a == cells[line[2]].get_child(0).text:
 			return a
-	return ""
+	for c in cells:
+		if c.get_child(0).text == "":
+			return ""
+	return "draw"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -84,6 +87,10 @@ func _computer_move() -> void:
 	_pop(cells[pick].get_child(0))
 	moved.emit(pick, MARKS[1])
 	turn = 0
+	var w := _check_winner()
+	if w != "":
+		game["winner"] = w
+		exit_panel.show_winner(w, game["moves"], vs_computer)
 
 func _pop(rtl: RichTextLabel) -> void:
 	rtl.modulate.a = 0.0
